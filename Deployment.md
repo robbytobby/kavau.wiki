@@ -50,10 +50,29 @@ database.yml
 
     production:
       adapter: postgresql
-      username: kavau
+      username: DB_USER
       pool: 5
       timeout: 5000
       host: localhost
-      database: kavau
-      password: uavak
+      database: DB_NAME
+      password: DB_PASSWORD
+
+settings.yml
+
+    interest_method_url: 'URL to description of interest calculation method'
+    mailer_sender: 'mail_sender@example.org'
+    smtp_settings: 
+      address: MAIL_SERVER_URL
+      port: 25
+      authentication: plain
+      enable_starttls_auto: true
+      user_name: SMTP_USER_NAME
+      password: SMTP_USER_PASSWORD
+    exception_mailer:
+      email: 
+        email_prefix: '[PREFIX] '
+        sender_address: 'EXCEPTOION_SENDER@example.org'
+        exception_recipients: 
+          - 'RECIPIENT_ADDRESS_1'
+          - 'RECIPIENT_ADDRESS_2'
 
