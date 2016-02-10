@@ -1,7 +1,38 @@
 # Deployment
 Das Deployment läuft mittels Capistrano. 
 
+## Auf dem Server:
+
+    useradd -m -d 'SERVER_DIR' -s /bin/bash SERVER_USER
+
+z.B. 
+
+    useradd -m -d /var/www/kavau -s /bin/bash kavau
+
+danach den eigenen ssh public key auf dem Server beim SERVER_USER hinterlegen (unter ~/.ssh/authorized_keys, Zugriffsrechte für .ssh 700, für authorized_keys 600
+
+Datenbankuser und Datenbank anlegen (postgresql)
+
+    createuser DB_USER
+kein Superuser, Keine Rechte zum Anlegen von Datenbanken oder Usern
+
+    createdb -O DB_USER DB_USER
+
+psql_password für den DB_USER setzten, Extension hstore aktivieren
+
+    psql kavau
+    \password DB_USER
+    CREATE EXTENSION hstore;
+
+als SERVER_USER rvm installieren:
+    pg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+    \curl -sSL https://get.rvm.io | bash -s stable
+    
+
+
+
 production.rb
+
     server 'SERVER_URL', user: 'SERVER_USER', roles: %w(web app db), primary: true
     set :user, :SERVER_USER
     set :branch, :production
