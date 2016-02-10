@@ -25,13 +25,11 @@ psql_password für den DB_USER setzten, Extension hstore aktivieren
     CREATE EXTENSION hstore;
 
 als SERVER_USER rvm installieren:
+
     pg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
     \curl -sSL https://get.rvm.io | bash -s stable
     
-
-
-
-production.rb
+das deployment file anpassen (production.rb)
 
     server 'SERVER_URL', user: 'SERVER_USER', roles: %w(web app db), primary: true
     set :user, :SERVER_USER
@@ -40,4 +38,22 @@ production.rb
     set :servername, '(SUB)DOMAIN_NAME'
     set :rails_env, :production
     set :deploy_to, 'SERVER_DIRECTORY'
+
+danach auf dem localen Rechner:
+
+    cap production deploy:check:directories
+legt die benötigten Verzeichnisse an.
+
+dann auf dem Server im Verzeichins SERVER_DIR/shared/config folgende Dateien anlegen:
+
+database.yml
+
+    production:
+      adapter: postgresql
+      username: kavau
+      pool: 5
+      timeout: 5000
+      host: localhost
+      database: kavau
+      password: uavak
 
