@@ -76,3 +76,9 @@ settings.yml
           - 'RECIPIENT_ADDRESS_1'
           - 'RECIPIENT_ADDRESS_2'
 
+secrets.yml
+
+    production:
+      secret_key_base: A_VERY_LONG_RANDOM_GENERATED_SECRET_KEY
+
+
