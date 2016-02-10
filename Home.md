@@ -1,3 +1,3 @@
 # KaVau Wiki
 
-* 
+* [Deployment](Deployment)
