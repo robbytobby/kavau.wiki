@@ -28,6 +28,9 @@ als SERVER_USER rvm installieren:
 
     gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
     \curl -sSL https://get.rvm.io | bash -s stable
+    rvm install ruby-2.2.3
+    rvm use ruby-2.2.3@global
+    gem install bundler
 
 und eine passende Apache / nginx ... config anlegen für die Domain.
     
@@ -98,9 +101,7 @@ mit
     cap production deploy
 den Rest tun. Dabei von Fehler zu Fehler hangeln. Hier war nötig (auf dem Server)
 
-    rvm install ruby-2.2.3
-    rvm use ruby-2.2.3@global
-    gem install bundler
+
 
     #Umgebungs-variablen setzen (z.B. in .bashrc)
     export TOKEN_KEY="very long base64 random key for encryption" #save the key very securely
