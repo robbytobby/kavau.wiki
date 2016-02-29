@@ -32,6 +32,10 @@ als SERVER_USER rvm installieren:
     rvm use ruby-2.2.3@global
     gem install bundler
 
+die nötigen Umgebungs-variablen setzen (z.B. in .bashrc - for der Abfrage ob es eine interaktive shell ist)
+    export TOKEN_KEY="very long base64 random key for encryption" #save the key very securely
+    export HOST="URL"
+
 und eine passende Apache / nginx ... config anlegen für die Domain.
     
 das deployment file anpassen (production.rb)
@@ -103,9 +107,7 @@ den Rest tun. Dabei von Fehler zu Fehler hangeln. Hier war nötig (auf dem Serve
 
 
 
-    #Umgebungs-variablen setzen (z.B. in .bashrc)
-    export TOKEN_KEY="very long base64 random key for encryption" #save the key very securely
-    export HOST="URL"
+
 
 danach lief alles durch. Bleibt noch, einen initialen Admin anzulegen. Dafür als SERVER_USER auf dem server einloggen. 
 
