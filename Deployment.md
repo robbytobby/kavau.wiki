@@ -54,10 +54,10 @@ das deployment file anpassen (production.rb)
 
 danach auf dem localen Rechner:
 
-    cap production deploy:check:directories
-legt die benötigten Verzeichnisse an.
+    cap production deploy:check
+legt die benötigten Verzeichnisse + Dateien an.
 
-dann auf dem Server im Verzeichins SERVER_DIR/shared/config folgende Dateien anlegen:
+dann auf dem Server im Verzeichins SERVER_DIR/shared/config die Datenbank-Konfiguration anpassen:
 
 database.yml
 
@@ -69,40 +69,6 @@ database.yml
       host: localhost
       database: DB_NAME
       password: DB_PASSWORD
-
-settings.yml
-
-    interest_method_url: 'URL to description of interest calculation method'
-    mailer_sender: 'mail_sender@example.org'
-    smtp_settings: 
-      address: MAIL_SERVER_URL
-      port: 25
-      authentication: plain
-      enable_starttls_auto: true
-      user_name: SMTP_USER_NAME
-      password: SMTP_USER_PASSWORD
-    exception_mailer:
-      email: 
-        email_prefix: '[PREFIX] '
-        sender_address: 'EXCEPTOION_SENDER@example.org'
-        exception_recipients: 
-          - 'RECIPIENT_ADDRESS_1'
-          - 'RECIPIENT_ADDRESS_2'
-
-secrets.yml
-
-    production:
-      secret_key_base: A_VERY_LONG_RANDOM_GENERATED_SECRET_KEY
-
-Auf dem Server folgende files hochladen / anlegen
-    
-    SERVER_DIR/shared/app/assets/images/logo.png #das logo für Briefkopf
-    SERVER_DIR/shared/app/assets/images/stempel.png #das Wasserzeichen für das Briefpapier
-
-ein
-
-    cap production deploy:check
-auf dem lokalen Rechner sollte jetzt ohne Fehler durchlaufen
 
 mit 
 
