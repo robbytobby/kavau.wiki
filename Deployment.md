@@ -37,7 +37,10 @@ als SERVER_USER rvm installieren:
     rvm use ruby-2.2.3@global
     gem install bundler
 
-die nötigen Umgebungs-variablen setzen (z.B. in .bashrc - for der Abfrage ob es eine interaktive shell ist)
+die nötigen Umgebungs-variablen setzen (z.B. in .bashrc - for der Abfrage ob es eine interaktive shell ist.
+secret und token können mittels rake secret generiert werden.
+
+    export SECRET_KEY_BASE="very long base64 random secret key"
     export TOKEN_KEY="very long base64 random key for encryption" #save the key very securely
     export HOST="URL"
 
@@ -61,7 +64,6 @@ legt die benötigten Verzeichnisse + Dateien an.
 dann auf dem Server im Verzeichins SERVER_DIR/shared/config die Datenbank-Konfiguration anpassen:
 
 database.yml
-
     production:
       adapter: postgresql
       username: DB_USER
