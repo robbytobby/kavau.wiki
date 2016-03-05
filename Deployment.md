@@ -41,8 +41,10 @@ als SERVER_USER rvm installieren:
     rvm use ruby-2.2.3@global
     gem install bundler
 
-die nötigen Umgebungs-variablen setzen (z.B. in .bashrc - for der Abfrage ob es eine interaktive shell ist.
-secret und token können mittels rake secret generiert werden.
+### Nöitge Umgebungs-Variablen setzen
+z.B. in .bashrc - for der Abfrage ob es eine interaktive shell ist, im zweifelsfall einfach die Einträge ganz an den Anfang stellen
+
+secret und token können mittels "rake secret" (lokal ausführen) generiert werden.
 
     export SECRET_KEY_BASE="very long base64 random secret key"
     export TOKEN_KEY="very long base64 random key for encryption" #save the key very securely
