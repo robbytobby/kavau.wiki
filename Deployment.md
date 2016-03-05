@@ -70,8 +70,8 @@ legt dann die benötigten Verzeichnisse + Dateien an.
 
 dann auf dem Server im Verzeichins SERVER_DIR/shared/config die Datenbank-Konfiguration anpassen:
 
-database.yml
-    production:
+    database.yml
+      production:
       adapter: postgresql
       username: DB_USER
       pool: 5
