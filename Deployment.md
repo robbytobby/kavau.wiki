@@ -1,7 +1,8 @@
 # Deployment
 Das Deployment läuft mittels Capistrano. 
 
-## Auf dem Server:
+## Server vorbereiten:
+### den User unter dem KaVau laufen soll anlegen
 
     useradd -m -d 'SERVER_DIR' -s /bin/bash SERVER_USER
 
@@ -11,7 +12,8 @@ z.B.
 
 danach den eigenen ssh public key auf dem Server beim SERVER_USER hinterlegen (unter ~/.ssh/authorized_keys, Zugriffsrechte für .ssh 700, für authorized_keys 600
 
-Datenbankuser und Datenbank anlegen (postgresql)
+### Die Datenbank anlegen
+Datenbankuser und Datenbank anlegen (postgresql) - auf debianoiden Systemen als user postgres
 
     createuser DB_USER
 kein Superuser, Keine Rechte zum Anlegen von Datenbanken oder Usern
@@ -24,12 +26,14 @@ psql_password für den DB_USER setzten, Extension hstore aktivieren
     \password DB_USER
     CREATE EXTENSION hstore;
 
+### rvm und ruby installieren
 als SERVER_USER rvm installieren:
 
     gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
     \curl -sSL https://get.rvm.io | bash -s stable
     
-    # An dieser Stelle ist vermutlich folgendes nötig (auslogenn aus dem Server und einloggen als SERVER_USER tuts auch)
+    # An dieser Stelle muß die Umgebung neu geladen werden: 
+    # (ausloggen aus dem Server und einloggen als SERVER_USER tuts auch)
     source .bashrc
     source .profile
 
@@ -44,9 +48,12 @@ secret und token können mittels rake secret generiert werden.
     export TOKEN_KEY="very long base64 random key for encryption" #save the key very securely
     export HOST="URL"
 
-und eine passende Apache / nginx ... config anlegen für die Domain.
+### Den Webserver configurieren
+und eine passende Apache / nginx ... config anlegen für die Domain. Das hängt zu stark vom verwendeten Webserver ab, als dass ich hier mehr dazu schreiben wollte.
+
+## Auf dem lokalen Rechner
     
-das deployment file anpassen (production.rb)
+### das deployment file anpassen (production.rb)
 
     server 'SERVER_URL', user: 'SERVER_USER', roles: %w(web app db), primary: true
     set :user, :SERVER_USER
@@ -56,10 +63,8 @@ das deployment file anpassen (production.rb)
     set :rails_env, :production
     set :deploy_to, 'SERVER_DIRECTORY'
 
-danach auf dem localen Rechner:
-
     cap production deploy:check
-legt die benötigten Verzeichnisse + Dateien an.
+legt dann die benötigten Verzeichnisse + Dateien an.
 
 dann auf dem Server im Verzeichins SERVER_DIR/shared/config die Datenbank-Konfiguration anpassen:
 
@@ -73,16 +78,14 @@ database.yml
       database: DB_NAME
       password: DB_PASSWORD
 
-mit 
+
+auf dem lokalen Recner sollte dann
 
     cap production deploy
-den Rest tun. Dabei von Fehler zu Fehler hangeln. Hier war nötig (auf dem Server)
+den Rest erledigen.
 
-
-
-
-
-danach lief alles durch. Bleibt noch, einen initialen Admin anzulegen. Dafür als SERVER_USER auf dem server einloggen. 
+## Einen Admin anlegen
+Dafür als SERVER_USER auf dem server einloggen. 
 
     cd current
     RAILS_ENV=production bundle exec rails console
