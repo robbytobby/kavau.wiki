@@ -18,7 +18,7 @@ Datenbankuser und Datenbank anlegen (postgresql) - auf debianoiden Systemen als 
     createuser DB_USER
 kein Superuser, Keine Rechte zum Anlegen von Datenbanken oder Usern
 
-    createdb -O DB_USER DB_USER
+    createdb -O DB_USER kavau
 
 psql_password für den DB_USER setzten, Extension hstore aktivieren
 
