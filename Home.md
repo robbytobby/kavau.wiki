@@ -6,9 +6,10 @@ KaVau ist KEINE Buchhaltungssoftware.
 * zwischen verschiedenen juristischen Teile des Projekts (Hausbesitz-GmbH, Hausverrein) unterscheiden
 * für jeden ProjektTeil verschiedene Konten verwalten, wenn aus welchem Grund auch immer auf verschiedene Konten eingeworben wird
 * Kreditgeber_innen verwalten
-* Kreditverträge anlegen und editieren (Änderungen des Zinssatz während der Laufzeit eines Kredites sind möglich und werden in der Zinsberechnung berücksichtigt)
+* Kreditverträge anlegen und editieren (Änderungen des Zinssatz während der Laufzeit eines Kredites sind NICHT möglich.)
 * fällige Zinsen berechnen (nach der [Effektivzinsmethode](http://zinsmethoden.de/))
 * Ein- und Auszahlungen verwalten
+* Die Bagatellgrenzen des Kleinanlegerschutzgeseztes beachten.
 * Jahresabschlußbriefe erstellen als pdfs
 * Zahlungseinganngsbestätigungen erstellen als pdfs
 * Briefe für Rückzahlungen erstellen als pdfs
