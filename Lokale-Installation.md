@@ -2,7 +2,7 @@
 
 ausgehend von einem frisch installierten Ubuntu 18.04 Desktop
 
-`sudo apt install git postgresql gnupg2 curl`
+`sudo apt install git postgresql postgresql-server-dev-all gnupg2 curl`
 
 rvm instllieren
 
