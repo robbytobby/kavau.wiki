@@ -25,7 +25,16 @@ gem install bundler
 
 bundle
 
+cp config/database.yml.example config/database.yml
 
+gedit config/database.yml
 
+dort unter default einen usernamen eintragen z.b.
+  
+  username: kavau
 
+und unter ?production? ein passwort setzen
 
+In der bashrc
+export RAILS_ENV...
+export RAILS_MASTER_KEY
